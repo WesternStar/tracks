@@ -1,0 +1,4 @@
+/target
+# Local settings, such as the Google OAuth client (see SYNC_PLAN.md). Never commit.
+/.cargo/config.toml
+/.env

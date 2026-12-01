@@ -1,0 +1,33 @@
+[package]
+name = "tracks-sync"
+description = "Tracks sync between devices: an Automerge document beside the store, carried by Google Drive."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tracks-core.workspace = true
+tracks-store.workspace = true
+automerge = "0.12"
+jiff.workspace = true
+thiserror.workspace = true
+getrandom = "0.4"
+# Google Drive. Optional so a build can sync through a folder only.
+ureq = { version = "3", optional = true, features = ["json"] }
+serde_json = { version = "1", optional = true }
+sha2 = { version = "0.11", optional = true }
+base64 = { version = "0.23", optional = true }
+
+[features]
+default = ["drive"]
+drive = ["dep:ureq", "dep:serde_json", "dep:sha2", "dep:base64"]
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ureq = "3"
+serde_json = "1"
+sha2 = "0.11"
+base64 = "0.23"

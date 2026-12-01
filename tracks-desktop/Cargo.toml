@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/tracks-core", "crates/tracks-store", "crates/tracks-sync", "crates/tracks-cli", "crates/tracks-app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-only"
+rust-version = "1.100"
+
+[workspace.dependencies]
+tracks-core = { path = "crates/tracks-core" }
+tracks-store = { path = "crates/tracks-store" }
+tracks-sync = { path = "crates/tracks-sync" }
+jiff = "1"
+rusqlite = { version = "0.41", features = ["bundled", "backup"] }
+csv = "1"
+rusqlite_migration = "2.7"
+thiserror = "2"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+directories = "6"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

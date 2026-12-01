@@ -1,0 +1,48 @@
+---
+# Builds installers for the desktop app. Run by hand, or by pushing a tag
+# such as desktop-v0.1.0. The installers are attached to the workflow run;
+# nothing is published. They are not code-signed: see
+# tracks-desktop/docs/PACKAGING.md.
+name: Desktop app installers
+on:
+  workflow_dispatch:
+  push:
+    tags: ["desktop-v*"]
+jobs:
+  bundle:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            packages: deb rpm
+          - os: macos-latest
+            packages: macos dmg
+          - os: windows-latest
+            packages: nsis
+    defaults:
+      run:
+        working-directory: tracks-desktop/crates/tracks-app
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install
+      - name: Install webview development packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev libxdo-dev
+      # The same version as the dioxus crate in Cargo.lock.
+      - run: cargo install dioxus-cli@0.7.10 --locked
+      - run: dx bundle --desktop --release --package-types ${{ matrix.packages }} --out-dir dist
+        env:
+          # Compiled in for Google Drive sync; see SYNC_PLAN.md. Empty without
+          # the repository secrets, and then the app cannot sync through Drive.
+          TRACKS_GOOGLE_CLIENT_ID: ${{ secrets.TRACKS_GOOGLE_CLIENT_ID }}
+          TRACKS_GOOGLE_CLIENT_SECRET: ${{ secrets.TRACKS_GOOGLE_CLIENT_SECRET }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tracks-desktop-${{ runner.os }}
+          path: tracks-desktop/crates/tracks-app/dist/
+          if-no-files-found: error

@@ -1,0 +1,36 @@
+---
+name: Desktop app tests
+on:
+  pull_request:
+    paths:
+      - "tracks-desktop/**"
+      - ".github/workflows/desktop-ci.yml"
+  push:
+    branches: [master]
+    paths:
+      - "tracks-desktop/**"
+      - ".github/workflows/desktop-ci.yml"
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    defaults:
+      run:
+        working-directory: tracks-desktop
+    steps:
+      - uses: actions/checkout@v4
+      # rustup is preinstalled on the runners and reads rust-toolchain.toml.
+      - run: rustup toolchain install
+      # The desktop UI links the system webview. macOS and Windows ship theirs.
+      - name: Install webview development packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev \
+            libjavascriptcoregtk-4.1-dev libxdo-dev
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked

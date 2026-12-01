@@ -1,0 +1,18 @@
+[package]
+name = "tracks-store"
+description = "Tracks persistence: SQLite schema, migrations, queries, seed data."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tracks-core.workspace = true
+csv.workspace = true
+jiff.workspace = true
+rusqlite.workspace = true
+rusqlite_migration.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

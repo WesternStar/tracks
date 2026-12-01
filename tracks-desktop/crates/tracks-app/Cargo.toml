@@ -1,0 +1,46 @@
+[package]
+name = "tracks-app"
+description = "Tracks desktop application."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "tracks_app"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tracks-desktop"
+path = "src/main.rs"
+
+[dependencies]
+tracks-core.workspace = true
+tracks-store.workspace = true
+tracks-sync.workspace = true
+webbrowser = "1"
+anyhow.workspace = true
+directories.workspace = true
+jiff.workspace = true
+comrak = { version = "0.59", default-features = false }
+ammonia = "4"
+tokio = { version = "1", features = ["rt", "time"] }
+
+# The desktop: window, tray, system-wide key, file dialogs, notifications.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+clap.workspace = true
+# The same versions the Dioxus desktop renderer uses.
+global-hotkey = "0.7"
+rfd = { version = "0.17", default-features = false, features = ["xdg-portal"] }
+notify-rust = "4"
+dioxus = { version = "0.7", default-features = false, features = ["lib", "launch", "desktop"] }
+
+# Android: the same UI in the system webview. Build with tools/android.sh.
+[target.'cfg(target_os = "android")'.dependencies]
+dioxus = { version = "0.7", default-features = false, features = ["lib", "launch", "mobile"] }
+
+[dev-dependencies]
+dioxus-ssr = "0.7"
+
+[lints]
+workspace = true

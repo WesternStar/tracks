@@ -1,0 +1,33 @@
+# Packaging, read by the Dioxus CLI: run `dx bundle` from this directory.
+# See ../../docs/PACKAGING.md.
+
+[application]
+name = "tracks-desktop"
+# Android: Dioxus's activity plus a bridge to Android's Google sign-in.
+android_main_activity = "android/MainActivity.kt"
+
+[bundle]
+# Reverse-DNS name of the app. Change it to a domain you control before
+# publishing: it names the app to macOS and Windows.
+identifier = "app.tracks.desktop"
+publisher = "Tracks Desktop"
+category = "Productivity"
+short_description = "Tracks: a GTD task manager"
+long_description = """
+A single-user desktop port of the Tracks GTD application. Todos, projects,
+contexts, recurring todos and notes, kept in one SQLite file on this computer.
+"""
+copyright = "GPL-2.0-only"
+icon = ["icons/32x32.png", "icons/128x128.png", "icons/256x256.png", "icons/512x512.png"]
+
+[bundle.deb]
+# The webview. The tray library is only recommended: without it the app runs
+# with no tray icon.
+depends = ["libwebkit2gtk-4.1-0", "libgtk-3-0", "libxdo3"]
+recommends = ["libayatana-appindicator3-1"]
+# Adds the tracks: link type to the default desktop entry.
+desktop_template = "packaging/tracks-desktop.desktop.hbs"
+
+[android]
+# Google Identity Services, for the Google Drive sign-in on Android.
+gradle_dependencies = ["com.google.android.gms:play-services-auth:21.2.0"]

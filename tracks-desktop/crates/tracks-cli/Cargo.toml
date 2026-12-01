@@ -1,0 +1,24 @@
+[package]
+name = "tracks-cli"
+description = "Command-line front end for the Tracks store. A development tool until the desktop UI exists."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "tracks"
+path = "src/main.rs"
+
+[dependencies]
+tracks-core.workspace = true
+tracks-store.workspace = true
+tracks-sync.workspace = true
+webbrowser = "1"
+anyhow.workspace = true
+clap.workspace = true
+directories.workspace = true
+jiff.workspace = true
+
+[lints]
+workspace = true
