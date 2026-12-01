@@ -3,14 +3,16 @@
 
 [application]
 name = "tracks-desktop"
-# Android: Dioxus's activity plus a bridge to Android's Google sign-in.
+# Android: Dioxus's activity plus a bridge to Android's Google sign-in, and a
+# manifest that names the app "Tracks".
 android_main_activity = "android/MainActivity.kt"
+android_manifest = "android/AndroidManifest.xml"
 
 [bundle]
 # Reverse-DNS name of the app. Change it to a domain you control before
 # publishing: it names the app to macOS and Windows.
 identifier = "app.tracks.desktop"
-publisher = "Tracks Desktop"
+publisher = "Tracks"
 category = "Productivity"
 short_description = "Tracks: a GTD task manager"
 long_description = """

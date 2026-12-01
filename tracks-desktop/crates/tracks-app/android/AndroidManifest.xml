@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Android manifest for Tracks, named in Dioxus.toml (`android_manifest`).
+
+  dx otherwise generates this from its own template, naming the app after the
+  binary ("TracksDesktop"); it has no setting for the name shown to people. This
+  is that template's output for Tracks with the name set to "Tracks". dx uses
+  the file as it is, so permissions and features from Dioxus.toml do not reach
+  it: add them here.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Google Drive sync. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application android:hasCode="true" android:icon="@mipmap/ic_launcher"
+        android:extractNativeLibs="true"
+        android:allowNativeHeapPointerTagging="false"
+        android:label="Tracks"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:networkSecurityConfig="@xml/network_security_config">
+        <activity android:configChanges="orientation|screenLayout|screenSize|keyboardHidden" android:exported="true"
+            android:label="Tracks" android:name="dev.dioxus.main.MainActivity">
+            <meta-data android:name="android.app.lib_name" android:value="main" />
+            <meta-data android:name="android.app.func_name" android:value="ANativeActivity_onCreate" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

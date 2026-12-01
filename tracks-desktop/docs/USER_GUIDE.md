@@ -1,7 +1,8 @@
-# Using Tracks Desktop
+# Using Tracks
 
-Tracks is a GTD task manager. Everything is kept in one file on your computer; nothing
-is sent anywhere.
+Tracks is a GTD task manager for your computer and your Android phone. Everything is
+kept in one file on each device. Nothing is sent anywhere unless you turn on sync, which
+keeps a copy in your own Google Drive (see "Sync with your phone and other computers").
 
 ## The idea
 
