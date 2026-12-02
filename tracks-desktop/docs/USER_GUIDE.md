@@ -145,3 +145,18 @@ type, so links in other programs work too.
 
 The `tracks` command works on the same data, and the window picks up its changes within
 a second. `tracks --help` lists what it can do.
+
+Project notes work from there too, which suits notes taken while reading:
+
+```
+tracks note add "Kitchen refit"            # opens $VISUAL or $EDITOR
+tracks note add "Kitchen refit" "Tiles: ask about grout colour"
+some-command | tracks note add "Kitchen refit"
+tracks note list "Kitchen refit" --full
+tracks note edit 12                        # or: tracks note edit 12 --append "more"
+tracks note show 12
+tracks note rm 12
+```
+
+`tracks add-project` takes `--context` and `--tags` for the project's new todos, and
+`--description`.

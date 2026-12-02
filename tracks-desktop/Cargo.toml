@@ -12,7 +12,10 @@ rust-version = "1.100"
 tracks-core = { path = "crates/tracks-core" }
 tracks-store = { path = "crates/tracks-store" }
 tracks-sync = { path = "crates/tracks-sync" }
-jiff = "1"
+# The bundled time zone database is used on every platform, so a zone name
+# chosen on one device (and synced) is valid on all of them. See
+# tracks_core::clock::time_zones.
+jiff = { version = "1", features = ["tzdb-bundle-always"] }
 rusqlite = { version = "0.41", features = ["bundled", "backup"] }
 csv = "1"
 rusqlite_migration = "2.7"

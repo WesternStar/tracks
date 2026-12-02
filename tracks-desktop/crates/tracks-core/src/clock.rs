@@ -9,7 +9,17 @@
 
 use jiff::Timestamp;
 use jiff::civil::{Date, DateTime};
-use jiff::tz::TimeZone;
+use jiff::tz::{TimeZone, TimeZoneDatabase};
+use std::sync::LazyLock;
+
+/// The time zones Tracks knows: the copy of the IANA database built into the
+/// program, not the system's. Systems differ (Android keeps old names such as
+/// `EST` that some Linux distributions have dropped), and the zone preference
+/// syncs between devices, so every device must accept the same names.
+pub fn time_zones() -> &'static TimeZoneDatabase {
+    static DB: LazyLock<TimeZoneDatabase> = LazyLock::new(TimeZoneDatabase::bundled);
+    &DB
+}
 
 #[derive(Debug, Clone)]
 pub struct UserClock {
@@ -27,7 +37,7 @@ impl UserClock {
 
     /// Build a clock from an IANA zone name such as `Europe/London`.
     pub fn from_zone_name(name: &str) -> Result<Self, jiff::Error> {
-        TimeZone::get(name).map(Self::new)
+        time_zones().get(name).map(Self::new)
     }
 
     pub fn time_zone(&self) -> &TimeZone {
@@ -96,5 +106,19 @@ mod tests {
     #[test]
     fn unknown_zone_is_an_error() {
         assert!(UserClock::from_zone_name("London").is_err());
+    }
+
+    /// Names that some systems' databases lack still work, because Tracks
+    /// uses its own copy: Android offers `EST`, and some Linux systems do not
+    /// have it.
+    #[test]
+    fn legacy_zone_names_are_known_everywhere() {
+        for name in ["EST", "EST5EDT", "US/Eastern", "America/New_York"] {
+            assert!(UserClock::from_zone_name(name).is_ok(), "{name}");
+            assert!(
+                time_zones().available().any(|n| n.as_str() == name),
+                "{name} listed"
+            );
+        }
     }
 }

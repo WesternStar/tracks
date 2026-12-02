@@ -1,3 +1,4 @@
+mod notes;
 mod sync;
 
 use std::path::{Path, PathBuf};
@@ -115,7 +116,20 @@ enum Command {
     /// List projects.
     Projects,
     /// Add a project.
-    AddProject { name: String },
+    AddProject {
+        name: String,
+        #[arg(short, long)]
+        description: Option<String>,
+        /// Context for new todos in the project that name none.
+        #[arg(short, long)]
+        context: Option<String>,
+        /// Comma-separated tags for new todos in the project.
+        #[arg(short, long)]
+        tags: Option<String>,
+    },
+    /// Project notes: list, add, show, edit and delete.
+    #[command(subcommand)]
+    Note(notes::NoteCommand),
     /// Add a recurring todo and generate its first todo.
     Recur(RecurArgs),
     /// List recurring todos.
@@ -279,6 +293,7 @@ fn main() -> Result<()> {
     match cli.command {
         Command::Init | Command::Seed | Command::Demo => unreachable!("handled above"),
         Command::Sync(args) => sync::run(args, &mut store, &path, now)?,
+        Command::Note(command) => notes::run(command, &mut store, &clock, now)?,
         Command::List => {
             let home = store.home()?;
             if home.is_empty() {
@@ -539,8 +554,25 @@ fn main() -> Result<()> {
                 );
             }
         }
-        Command::AddProject { name } => {
-            let project = store.create_project(NewProject::named(name), now)?;
+        Command::AddProject {
+            name,
+            description,
+            context,
+            tags,
+        } => {
+            let default_context_id = context
+                .as_deref()
+                .map(|name| context_id(&store, name))
+                .transpose()?;
+            let project = store.create_project(
+                NewProject {
+                    name,
+                    description,
+                    default_context_id,
+                    default_tags: tags,
+                },
+                now,
+            )?;
             println!("Added project [{}] {}", project.id, project.name);
         }
         Command::Recur(args) => {

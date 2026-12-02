@@ -848,7 +848,7 @@ pub fn PreferencesScreen() -> Element {
     let title_sample = i18n::format_date(&prefs.title_date_format, today).unwrap_or_default();
     let locale = prefs.locale.clone().unwrap_or_else(|| "en".to_owned());
     let weekdays = i18n::weekday_names();
-    let zones: Vec<String> = jiff::tz::db()
+    let zones: Vec<String> = tracks_core::clock::time_zones()
         .available()
         .map(|name| name.to_string())
         .collect();
